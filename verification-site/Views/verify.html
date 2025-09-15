@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RoVerBot Verification</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      background-color: #111;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      text-align: center;
+    }
+    .container {
+      max-width: 600px;
+      padding: 40px;
+    }
+    h1 {
+      font-size: 2.8rem;
+      margin-bottom: 15px;
+    }
+    p {
+      font-size: 1.2rem;
+      margin-bottom: 30px;
+      color: #aaa;
+    }
+    .verify-btn {
+      display: inline-block;
+      background: #00b06b;
+      color: white;
+      text-decoration: none;
+      padding: 15px 40px;
+      border-radius: 8px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      transition: background 0.2s;
+    }
+    .verify-btn:hover {
+      background: #009255;
+    }
+    footer {
+      margin-top: 50px;
+      font-size: 0.9rem;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Verify Your Roblox Account</h1>
+    <p>Securely link your Roblox account to Discord with RoVerBot.</p>
+    <a id="verify-link" class="verify-btn">Verify with Roblox</a>
+    <footer>
+      © 2025 RoVerBot Verify, Co.
+    </footer>
+  </div>
+
+  <script>
+    // Inject Discord state (discordId:guildId) into the link
+    const urlParams = new URLSearchParams(window.location.search);
+    const state = urlParams.get("state");
+    document.getElementById("verify-link").href =
+      "/start-oauth?state=" + encodeURIComponent(state);
+  </script>
+</body>
+</html>
